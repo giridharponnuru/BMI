@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container" style="max-width: 900px;">
+  <h2>Analysis Result</h2>
+
+  <div style="display:flex; gap:24px; justify-content:center; flex-wrap:wrap;">
+    <div>
+      <h3>Gender Ratio</h3>
+      <img src="{{ img_ratio }}" width="320">
+      <p><b>Male:</b> {{ male }} &nbsp; | &nbsp; <b>Female:</b> {{ female }}</p>
+    </div>
+    <div>
+      <h3>Average BMI</h3>
+      <p><b>All:</b> {{ avg_bmi_all }}</p>
+      <p><b>Male:</b> {{ avg_bmi_m }}</p>
+      <p><b>Female:</b> {{ avg_bmi_f }}</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <div style="display:flex; gap:24px; justify-content:center; flex-wrap:wrap;">
+    <div>
+      <h3>BMI Distribution (All)</h3>
+      <img src="{{ img_bmi_hist }}" width="420">
+    </div>
+    <div>
+      <h3>Avg BMI by Gender</h3>
+      <img src="{{ img_bmi_bar }}" width="420">
+    </div>
+  </div>
+
+  <hr>
+
+  <div style="text-align:center;">
+    <h3>Height vs Weight by Gender</h3>
+    <img src="{{ img_scatter }}" width="650">
+  </div>
+
+  <br>
+  <a href="/upload">Upload Another</a> | <a href="/logout">Logout</a>
+</div>
+</body>
+</html>
